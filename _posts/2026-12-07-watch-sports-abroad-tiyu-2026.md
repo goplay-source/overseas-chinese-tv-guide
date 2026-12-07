@@ -34,15 +34,14 @@ The cheapest, most complete sports path in 2026 is a **paid sports M3U subscript
 
 The author maintains one such service — a **sports M3U source** (card-key model) with:
 
-- **Live channels + per-league replay archives in a single subscription**: NBA replay, EPL replay, La Liga replay, CBA replay, WCBA replay, U17 World Cup replay, and 60+ other league buckets.
-- **What is currently on the service** (from the public preview page, 2026-12-07): **827 channel categories, ~500 replay entries, ~200 finished matches, ~127 upcoming**, with per-league breakdowns (NBA 49, U17 World Cup 24, EPL 20, WCBA 18, CBA 14, La Liga 13, Ligue 1 10, Bundesliga 9, and 60+ more).
+- **Live channels + per-league replay archives in a single subscription**: NBA replay, EPL replay, La Liga replay, CBA replay, WCBA replay, U17 World Cup replay, and other major-league buckets — both halves in one link.
 - **Card-key, multi-device**: the same card works on Fire TV Stick, phone, and tablet at the same time.
 
-**Channel preview** (no login required, see for yourself what is available):
+**Channel preview** (no login required, see for yourself what is available right now):
 
 → [tiyu.shanlings.ccwu.cc/channels](https://tiyu.shanlings.ccwu.cc/channels)
 
-The subscription link is issued by the provider after you subscribe; this article does not publish it. All counts above are from the public preview page and may change at any time.
+The subscription link is issued by the provider after you subscribe; this article does not publish it. The preview page above is the live source of truth — what is on air and what is in the replay buckets changes with every match.
 
 ---
 
@@ -64,7 +63,7 @@ A: Sports streams are the **most volatile** content on the internet — the upst
 
 **Q3: What can I actually watch?**
 
-A: Live channels across the major leagues, plus **per-league replay archives** — finished matches you can seek into. The public preview page ([tiyu.shanlings.ccwu.cc/channels](https://tiyu.shanlings.ccwu.cc/channels)) lists every league bucket and the current match counts; that is the source of truth for what is available right now.
+A: Live channels across the major leagues, plus **per-league replay archives** — finished matches you can seek into. The public preview page ([tiyu.shanlings.ccwu.cc/channels](https://tiyu.shanlings.ccwu.cc/channels)) is the live source of truth for what is available right now; it changes with every match.
 
 **Q4: Can I use the same card on two devices?**
 
@@ -72,7 +71,7 @@ A: The card-key model is explicitly built for **multi-device** use — the same 
 
 **Q5: How do I know if the replay archive is fresh?**
 
-A: The public preview page shows a "refreshed N minutes ago" stamp on every league category. If the stamp is recent, the replay archive is current.
+A: The public preview page shows a "refreshed N minutes ago" stamp on every league category — the stamp is the freshness signal.
 
 **Q6: Can I watch on iPhone / iPad / Apple TV?**
 
@@ -90,4 +89,4 @@ A: Yes. iOS / iPadOS / Apple TV users can use **Smarters IPTV Player** or **APTV
 
 ## Bottom line
 
-For "I want to follow World Cup / NBA / EPL from abroad, **live and with replay**", a **Gen 2 maintained sports M3U subscription** is the only path that gives you both halves in one link. Public GitHub lists are live-only and die every match day; the maintained service covers live + per-league replay, and the public preview page above shows exactly what is available right now.
+For "I want to follow World Cup / NBA / EPL from abroad, **live and with replay**", a **Gen 2 maintained sports M3U subscription** is the only path that gives you both halves in one link. Public GitHub lists are live-only and die every match day; the maintained service covers live + per-league replay, and the public preview page above shows what is available right now.
