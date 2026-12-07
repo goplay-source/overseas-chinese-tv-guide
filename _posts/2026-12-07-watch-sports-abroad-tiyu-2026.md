@@ -4,7 +4,7 @@ lang: en
 title: "Watch World Cup & NBA overseas in 2026: sports M3U live + replay"
 date: 2026-12-07 09:00:00 +0800
 comments_id: en-watch-sports-abroad-tiyu-2026
-description: "What overseas sports fans can actually watch in 2026: a paid sports M3U service that covers live channels and per-league replay archives (NBA, World Cup, EPL, CBA) in one subscription."
+description: "What overseas sports fans can actually watch in 2026: a paid sports M3U service that covers live channels for major leagues, replay included (NBA, World Cup, EPL, CBA), in one subscription."
 target: Overseas Chinese who want sports channels (NBA, World Cup, EPL, CBA) with live + replay
 ---
 
@@ -30,11 +30,11 @@ The result: you can catch *tonight's* game live if you are awake for it, and you
 
 ## 2. What you can watch with a maintained sports M3U service
 
-The cheapest, most complete sports path in 2026 is a **paid sports M3U subscription** — specifically a **Gen 2 maintained platform**: one subscription that covers **both live channels and per-league replay archives**, maintained by the provider so you do not have to chase rotating stream URLs yourself.
+The cheapest, most complete sports path in 2026 is a **paid sports M3U subscription** — specifically a **Gen 2 maintained platform**: one subscription that covers **live channels for major leagues, replay included**, maintained by the provider so you do not have to chase rotating stream URLs yourself.
 
 The author maintains one such service — a **sports M3U source** (card-key model) with:
 
-- **Live channels + per-league replay archives in a single subscription**: NBA replay, EPL replay, La Liga replay, CBA replay, WCBA replay, U17 World Cup replay, and other major-league buckets — both halves in one link.
+- **Live channels for major leagues, replay included**: live coverage of NBA, EPL, La Liga, CBA, WCBA, U17 World Cup and other top leagues, plus a seekable replay after each match — one subscription covers both.
 - **Card-key, multi-device**: the same card works on Fire TV Stick, phone, and tablet at the same time.
 
 **Channel preview** (no login required, see for yourself what is available right now):
@@ -63,7 +63,7 @@ A: Sports streams are the **most volatile** content on the internet — the upst
 
 **Q3: What can I actually watch?**
 
-A: Live channels across the major leagues, plus **per-league replay archives** — finished matches you can seek into. The public preview page ([tiyu.shanlings.ccwu.cc/channels](https://tiyu.shanlings.ccwu.cc/channels)) is the live source of truth for what is available right now; it changes with every match.
+A: Live channels across the major leagues, with **replay included** — finished matches you can seek into. The public preview page ([tiyu.shanlings.ccwu.cc/channels](https://tiyu.shanlings.ccwu.cc/channels)) is the live source of truth for what is available right now; it changes with every match.
 
 **Q4: Can I use the same card on two devices?**
 
@@ -89,4 +89,4 @@ A: Yes. iOS / iPadOS / Apple TV users can use **Smarters IPTV Player** or **APTV
 
 ## Bottom line
 
-For "I want to follow World Cup / NBA / EPL from abroad, **live and with replay**", a **Gen 2 maintained sports M3U subscription** is the only path that gives you both halves in one link. Public GitHub lists are live-only and die every match day; the maintained service covers live + per-league replay, and the public preview page above shows what is available right now.
+For "I want to follow World Cup / NBA / EPL from abroad, **live and with replay**", a **Gen 2 maintained sports M3U subscription** is the only path that gives you both halves in one link. Public GitHub lists are live-only and die every match day; the maintained service covers live channels for major leagues (replay included), and the public preview page above shows what is available right now.
