@@ -4,7 +4,7 @@ lang: zh-CN
 title: "海外看世界杯、NBA、英超：2026 体育 M3U 直播 + 回放配置指南"
 date: 2026-12-07 09:00:00 +0800
 comments_id: zh-watch-tiyu-shijiebei-haiwai-2026
-description: "海外华人想同时看体育直播和回放的诚实 2026 配置指南（NBA、世界杯、英超、CBA），含 302 端点、健康检查、卡密多设备。"
+description: "海外华人想同时看体育直播和回放的诚实 2026 配置指南（NBA、世界杯、英超、CBA），一段订阅 M3U 链接同时含直播和按联赛组织的回放，卡密多设备。"
 target: 海外华人想同时看体育直播和回放（NBA、世界杯、英超、CBA）
 ---
 

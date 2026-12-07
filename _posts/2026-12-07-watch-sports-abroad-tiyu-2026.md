@@ -4,7 +4,7 @@ lang: en
 title: "Watch World Cup & NBA overseas in 2026: sports M3U replay guide"
 date: 2026-12-07 09:00:00 +0800
 comments_id: en-watch-sports-abroad-tiyu-2026
-description: "Honest, paid-by-our-wallet 2026 guide for overseas Chinese who want sports channels (NBA, World Cup, EPL, CBA) via M3U live + replay."
+description: "Honest 2026 guide for overseas Chinese who want sports channels (NBA, World Cup, EPL, CBA) via M3U: a single subscription link covering live + replay, card-key multi-device access."
 target: Overseas Chinese who want sports channels (NBA, World Cup, EPL, CBA) with live + replay
 ---
 
