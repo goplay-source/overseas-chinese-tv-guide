@@ -38,14 +38,13 @@ target: 海外华人想同时看体育直播和回放（NBA、世界杯、英超
 
 **回放那一半，才是海外体育观众真正需要的东西。** 第二代体育 M3U 平台在 2026 年长这样（实例：作者维护的体育源服务 [tiyu.shanlings.ccwu.cc](https://tiyu.shanlings.ccwu.cc/channels)）：
 
-- **直播播放列表**：`https://tiyu.shanlings.ccwu.cc/playlist.m3u?key=<卡号>`——当前正在直播的频道。
-- **回放播放列表**：`https://tiyu.shanlings.ccwu.cc/playlist_replay.m3u?key=<卡号>`——已结束的比赛，**按联赛组织**（NBA 回放、英超回放、西甲回放、CBA 回放、WCBA 回放、U17 世界杯回放等），每条是 VOD 形式的 M3U8 链接，播放器可以拖进度。
-- **302 重定向端点**：`https://tiyu.shanlings.ccwu.cc/play.php?mode=play&live=1&sig=<流ID>&key=<卡号>`——上游体育 CDN 换推流地址时（每场比赛日都会发生），302 端点替你跟随换址；播放器一直打同一个 302 地址就永远拿到当前直播流。
-- **健康检查端点**：`https://tiyu.shanlings.ccwu.cc/play.php?mode=health`——一行状态，报告 `live` 和 `replay` 源缓存此刻是否新鲜（最近一次刷新时间 + `live=OK / replay=OK`）。
-- **频道预览页**：`https://tiyu.shanlings.ccwu.cc/channels`——公开网页（无需登录），显示当前联赛/分类数量。2026-12-07 实测：**827 个频道分类，约 500 条回放，约 200 场已结束，约 127 场即将开始**，按联赛拆分（NBA 回放 49、英超回放 20、西甲回放 13、CBA 回放 14、U17 世界杯回放 24、WCBA 18、法甲 10、德甲 9，以及 60+ 个其他联赛回放桶）。
-- **卡密（Card-Key）模式**：买一张**卡号**，同一张卡在**多台设备**（家里 Fire TV Stick + 手机 + 平板）同时拉同一个 302 端点家族。这是和第一代公开列表的本质区别：卡号是**维护契约**，不是内容解锁。
+- **公开频道预览页**：`https://tiyu.shanlings.ccwu.cc/channels`——无需登录，显示当前联赛/分类数量。2026-12-07 实测：**827 个频道分类，约 500 条回放，约 200 场已结束，约 127 场即将开始**，按联赛拆分（NBA 回放 49、英超回放 20、西甲回放 13、CBA 回放 14、U17 世界杯回放 24、WCBA 18、法甲 10、德甲 9，以及 60+ 个其他联赛回放桶）。页面上每个联赛分类都标注"赛事数据实时更新 · N 分钟前刷新"。
+- **直播 + 回放两条 M3U 播放列表**：订阅后，服务商通过邮件或后台给你**两段 M3U 链接**（一段直播、一段回放），形如 `https://example.com/live.m3u?key=xxx` 与 `https://example.com/replay.m3u?key=xxx`。**回放列表里每条比赛是 VOD 形式的 M3U8 链接，可以拖进度**，按联赛组织（NBA 回放、英超回放、西甲回放、CBA 回放、WCBA 回放、U17 世界杯回放等）。**本文不公开具体端点**——这两段链接是订阅后才发放的，属于付费内容。
+- **302 重定向机制**：上游体育 CDN 换推流地址时（每场比赛日都会发生），平台侧替你跟随换址——播放器一直打**同一个稳定地址**就永远拿到当前直播流。这是"维护型"平台和"裸列表"的本质区别：你不需要知道真实推流地址，也不需要在比赛日手动换链接。
+- **健康检查**：平台对外暴露一个"直播/回放源缓存是否新鲜"的状态端点，返回最近一次刷新时间戳 + `live=OK / replay=OK`。你不需要去猜"回放到底更没更"，打一次这个端点就知道。
+- **卡密（Card-Key）模式**：买一张卡号，同一张卡在**多台设备**（家里 Fire TV Stick + 手机 + 平板）同时拉同一份直播 + 回放列表。这是和第一代公开列表的本质区别：卡号是**维护契约**，不是内容解锁。
 
-> 注意：频道预览页是 JavaScript 渲染的 SPA。用纯 HTTP 客户端抓 `https://tiyu.shanlings.ccwu.cc/` 拿到的是**平台状态块**（版本、缓存新鲜度、心跳），不是频道列表——频道列表在 `/channels`，只能在真实浏览器里渲染。
+> 注意：频道预览页是 JavaScript 渲染的 SPA。用纯 HTTP 客户端（curl、Invoke-WebRequest 等）直接抓 `https://tiyu.shanlings.ccwu.cc/channels` 只能拿到空壳，频道列表只能在真实浏览器里渲染。
 
 ---
 
@@ -73,9 +72,9 @@ target: 海外华人想同时看体育直播和回放（NBA、世界杯、英超
 
 不管哪个播放器，流程都是同一套：
 
-1. **准备两条 M3U 链接**——直播列表和回放列表，都来自你的体育 M3U 订阅：
-   - 直播：`https://tiyu.shanlings.ccwu.cc/playlist.m3u?key=<卡号>`
-   - 回放：`https://tiyu.shanlings.ccwu.cc/playlist_replay.m3u?key=<卡号>`
+1. **准备两条 M3U 链接**——直播列表和回放列表，都来自你的体育 M3U 订阅（订阅后服务商通过邮件或后台发放，**本文不公开具体端点**）：
+   - 直播：形如 `https://example.com/live.m3u?key=xxx`
+   - 回放：形如 `https://example.com/replay.m3u?key=xxx`
    **只选明确拆分"直播 + 回放"两条列表的服务**——只有体育直播、没有回放区块的是第一代，不是第二代。
 2. **把两条都粘进播放器的"添加播放列表"入口**（TiviMate：Settings → My Playlists → Add playlist from URL，粘两次；Televizo：左上角菜单 → Playlists → ➕ → Enter URL，粘两次）。
 3. **等两条列表都加载完**（各 10-30 秒）；在**回放**列表里搜"NBA / 英超 / CBA"，把联赛桶加进收藏。
@@ -114,7 +113,7 @@ A：看服务商。[tiyu.shanlings.ccwu.cc](https://tiyu.shanlings.ccwu.cc/chann
 
 **Q5：怎么知道回放缓存是不是新鲜的？**
 
-A：打平台的**健康检查端点**——`https://tiyu.shanlings.ccwu.cc/play.php?mode=health` 返回一行状态，带最近一次刷新时间戳和 `live=OK / replay=OK`。公开的 `/channels` 页在每个联赛分类上也有"N 分钟前刷新"标记。
+A：看平台公开的 `/channels` 频道预览页——每个联赛分类上都有"N 分钟前刷新"标记；平台也对外暴露一个"直播/回放源缓存是否新鲜"的健康检查端点（具体端点由订阅后服务商提供，本文不公开），返回最近一次刷新时间戳 + `live=OK / replay=OK`。
 
 **Q6：能不能在 iPhone / iPad / Apple TV 上看？**
 
@@ -136,7 +135,7 @@ A：可以，但 TiviMate 没有 iOS 版。iOS / iPadOS / Apple TV 用户可以�
 
 - **硬件**：Amazon Fire TV Stick 4K Max（$89.48，一次性投入）
 - **播放器**：TiviMate 或 Televizo（Android） / Smarters IPTV Player 或 APTV（iOS / Apple TV），同时挂**两条播放列表**（直播 + 回放）
-- **订阅**：第二代体育 M3U 平台——按联赛组织的回放桶、302 重定向端点、健康检查端点、卡密多设备，例如作者维护的体育源服务 [tiyu.shanlings.ccwu.cc](https://tiyu.shanlings.ccwu.cc/channels)
+- **订阅**：第二代体育 M3U 平台——按联赛组织的回放桶、302 重定向机制、公开健康检查状态、卡密多设备，例如作者维护的体育源服务 [tiyu.shanlings.ccwu.cc](https://tiyu.shanlings.ccwu.cc/channels)
 - **VPN**：M3U 路径不需要
 
 公开 GitHub 体育列表只适合临时测试；第一代付费 M3U 没有回放结构，你只能看直播；**回放那一半，才是真正解决"凌晨 3 点的比赛我睡过去了"这个问题**。
@@ -145,8 +144,8 @@ A：可以，但 TiviMate 没有 iOS 版。iOS / iPadOS / Apple TV 用户可以�
 
 ## 直接试用作者的体育源服务
 
-如果你想跳过上面说的手动 M3U 配置流程，作者维护一个**体育 M3U 源服务**（卡密模式）：直播 + 回放两条列表、按联赛组织的回放桶（NBA / 英超 / 西甲 / CBA / WCBA / U17 世界杯 / 60+ 个其他联赛）、跟随上游 CDN 换址的 302 重定向端点、健康检查端点、卡密多设备。
+如果你想跳过上面说的手动 M3U 配置流程，作者维护一个**体育 M3U 源服务**（卡密模式）：直播 + 回放两条列表、按联赛组织的回放桶（NBA / 英超 / 西甲 / CBA / WCBA / U17 世界杯 / 60+ 个其他联赛）、跟随上游 CDN 换址的 302 重定向机制、公开健康检查状态、卡密多设备。
 
 **频道预览**（无需登录，JavaScript 渲染 SPA）：[tiyu.shanlings.ccwu.cc/channels](https://tiyu.shanlings.ccwu.cc/channels)
 
-> 本文所有数量、端点形态、平台版本号均来自平台 2026-12-07 的公开页面，随时可能变动。订阅前请以平台当时显示为准。
+> 本文所有数量与平台版本号均来自平台公开 `/channels` 页面（2026-12-07），随时可能变动。直播 + 回放两条 M3U 链接与健康检查端点由服务商在订阅后发放，本文不公开。订阅前请以平台当时显示为准。
